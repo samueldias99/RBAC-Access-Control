@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "directory": "Simulated Corporate IdP (Azure AD / Okta style)",
+    "reference_date": "2026-12-13",
+    "access_review_max_age_days": 180
+  },
+  "users": [
+    {
+      "user_id": "usr-1001",
+      "username": "ana.mendes",
+      "full_name": "Ana Clara Mendes",
+      "email": "ana.mendes@corp-example.com",
+      "department": "Finance",
+      "job_title": "Analista Financeira Pleno",
+      "status": "active",
+      "last_access_review": "2026-10-15",
+      "roles": ["Finance_Analyst"]
+    },
+    {
+      "user_id": "usr-1002",
+      "username": "bruno.costa",
+      "full_name": "Bruno Henrique Costa",
+      "email": "bruno.costa@corp-example.com",
+      "department": "Finance",
+      "job_title": "Gerente de Tesouraria",
+      "status": "active",
+      "last_access_review": "2026-10-15",
+      "roles": ["Finance_Approver"]
+    },
+    {
+      "user_id": "usr-1003",
+      "username": "camila.duarte",
+      "full_name": "Camila Duarte",
+      "email": "camila.duarte@corp-example.com",
+      "department": "Security Operations",
+      "job_title": "Analista SOC N2",
+      "status": "active",
+      "last_access_review": "2026-11-01",
+      "roles": ["SOC_Analyst_N2"]
+    },
+    {
+      "user_id": "usr-1004",
+      "username": "elena.viana",
+      "full_name": "Elena Viana",
+      "email": "elena.viana@corp-example.com",
+      "department": "Governance & Risk",
+      "job_title": "Auditora Interna de TI",
+      "status": "active",
+      "last_access_review": "2026-11-20",
+      "roles": ["Internal_Auditor"]
+    },
+    {
+      "user_id": "usr-1005",
+      "username": "felipe.nogueira",
+      "full_name": "Felipe Nogueira",
+      "email": "felipe.nogueira@corp-example.com",
+      "department": "Finance",
+      "previous_department": "IT Operations",
+      "job_title": "Analista Financeiro Júnior",
+      "status": "active",
+      "last_access_review": "2025-11-10",
+      "roles": ["IT_Helpdesk", "Finance_Analyst"],
+      "notes": "Transferido de IT Operations para Finance sem revogação do papel anterior (Privilege Creep)."
+    },
+    {
+      "user_id": "usr-1006",
+      "username": "lucas.martins",
+      "full_name": "Lucas Martins",
+      "email": "lucas.martins@corp-example.com",
+      "department": "Platform Engineering",
+      "job_title": "Engenheiro DevOps",
+      "status": "terminated",
+      "offboarded_at": "2026-11-01",
+      "last_access_review": "2026-06-01",
+      "roles": ["DevOps_Deployer"],
+      "notes": "Colaborador desligado com acessos residuais não revogados pelo processo de Offboarding (Leaver)."
+    },
+    {
+      "user_id": "usr-1007",
+      "username": "gustavo.almeida",
+      "full_name": "Gustavo Almeida",
+      "email": "gustavo.almeida@corp-example.com",
+      "department": "Finance",
+      "job_title": "Coordenador Financeiro",
+      "status": "active",
+      "last_access_review": "2026-09-30",
+      "roles": ["Finance_Analyst", "Finance_Approver"],
+      "notes": "Caso proposital de violação crítica SoD (SOD-001): cria e aprova pagamentos."
+    },
+    {
+      "user_id": "usr-1008",
+      "username": "helena.rocha",
+      "full_name": "Helena Rocha",
+      "email": "helena.rocha@corp-example.com",
+      "department": "Information Security / IAM",
+      "job_title": "Especialista IAM & Conformidade",
+      "status": "active",
+      "last_access_review": "2026-09-15",
+      "roles": ["IAM_Admin", "Internal_Auditor"],
+      "notes": "Caso proposital de violação crítica SoD (SOD-002): administra acessos e audita próprios logs."
+    }
+  ]
+}

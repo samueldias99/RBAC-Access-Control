@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "model": "NIST Hierarchical RBAC (Level 2) + Constraint RBAC (SoD)",
+    "description": "Matriz corporativa de papéis hierárquicos e permissões granulares no formato recurso:acao"
+  },
+  "roles": {
+    "Employee_Base": {
+      "description": "Papel base atribuído a todos os colaboradores para serviços corporativos essenciais.",
+      "department_scope": "Corporate",
+      "inherits_from": [],
+      "permissions": [
+        "portal:read_profile",
+        "ticket:create_support",
+        "docs:read_internal"
+      ]
+    },
+    "Finance_Analyst": {
+      "description": "Analista financeiro responsável por lançamentos contábeis e criação de ordens de pagamento.",
+      "department_scope": "Finance",
+      "inherits_from": ["Employee_Base"],
+      "permissions": [
+        "finance:read_ledger",
+        "finance:create_payment",
+        "finance:export_invoices"
+      ]
+    },
+    "Finance_Approver": {
+      "description": "Gestor financeiro autorizado a revisar, aprovar ou rejeitar pagamentos submetidos.",
+      "department_scope": "Finance",
+      "inherits_from": ["Employee_Base"],
+      "permissions": [
+        "finance:read_ledger",
+        "finance:approve_payment",
+        "finance:reject_payment"
+      ]
+    },
+    "IT_Helpdesk": {
+      "description": "Suporte técnico N1/N2 com capacidade de desbloqueio de contas e reset de MFA.",
+      "department_scope": "IT Operations",
+      "inherits_from": ["Employee_Base"],
+      "permissions": [
+        "ticket:manage_all",
+        "iam:reset_mfa",
+        "iam:unlock_account"
+      ]
+    },
+    "IAM_Admin": {
+      "description": "Administrador de Identidades e Acessos responsável por ciclo de vida de contas e políticas.",
+      "department_scope": "Information Security / IAM",
+      "inherits_from": ["IT_Helpdesk"],
+      "permissions": [
+        "iam:provision_user",
+        "iam:deprovision_user",
+        "iam:assign_role",
+        "iam:modify_policy"
+      ]
+    },
+    "SOC_Analyst_N1": {
+      "description": "Analista de Segurança N1 responsável por monitoramento de SIEM e triagem de alertas.",
+      "department_scope": "Security Operations",
+      "inherits_from": ["Employee_Base"],
+      "permissions": [
+        "soc:read_siem",
+        "soc:triage_alert",
+        "soc:query_edr"
+      ]
+    },
+    "SOC_Analyst_N2": {
+      "description": "Analista de Resposta a Incidentes N2 autorizado a isolar endpoints e conter ameaças.",
+      "department_scope": "Security Operations",
+      "inherits_from": ["SOC_Analyst_N1"],
+      "permissions": [
+        "soc:isolate_host",
+        "soc:block_ioc",
+        "soc:forensics_collect"
+      ]
+    },
+    "DevOps_Deployer": {
+      "description": "Engenheiro de Plataforma responsável por pipelines CI/CD e deploy em ambientes produtivos.",
+      "department_scope": "Platform Engineering",
+      "inherits_from": ["Employee_Base"],
+      "permissions": [
+        "infra:read_cluster",
+        "infra:deploy_staging",
+        "infra:deploy_prod",
+        "infra:rotate_secrets"
+      ]
+    },
+    "Internal_Auditor": {
+      "description": "Auditor Interno independente responsável por revisão de logs, evidências e conformidade.",
+      "department_scope": "Governance & Risk",
+      "inherits_from": ["Employee_Base"],
+      "permissions": [
+        "iam:audit_logs",
+        "finance:read_ledger",
+        "soc:read_siem",
+        "compliance:export_evidence"
+      ]
+    }
+  }
+}

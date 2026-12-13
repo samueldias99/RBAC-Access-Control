@@ -1,0 +1,29 @@
+# Python / Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Generated Audit Reports
+reports/
+*sod_report*.json
+audit_report*.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
